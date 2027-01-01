@@ -58,17 +58,11 @@
       display: flex;
       align-items: center;
       width: 100%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 6px 6px 6px 18px;
-      backdrop-filter: blur(8px);
+      border-radius: 4px;
+      padding: 4px 4px 4px 14px;
       transition: border-color 0.3s ease, background 0.3s ease;
-    }
-
-    .login-bar:focus-within {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: rgba(255, 255, 255, 0.16);
     }
 
     .password-input {
@@ -83,31 +77,32 @@
     }
 
     .password-input::placeholder {
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .login-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
+      width: 38px;
+      height: 32px;
+      border-radius: 4px;
+      border: 1px solid #ffffff;
+      background: #ffffff;
+      color: #000000;
       font-size: 1rem;
+      font-weight: bold;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .login-arrow:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: #e2e8f0;
     }
 
     .password-hint {
       font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.48);
       margin-top: 14px;
       font-style: italic;
       text-align: center;
@@ -126,16 +121,16 @@
       opacity: 1;
     }
 
-    /* --- SCENE 2: ENVELOPE & LETTER --- */
+    /* --- SCENE 2: ENVELOPE & LETTER (DARKER, LOW-GLOW) --- */
     #scene-envelope {
-      background: radial-gradient(circle at center, #1e2738 0%, #05070d 100%);
+      background: linear-gradient(to bottom, #040508 0%, #0a0d14 100%);
     }
 
     .envelope-prompt {
       margin-bottom: 40px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: 1px;
-      color: #cbd5e1;
+      color: rgba(226, 232, 240, 0.72);
       transition: opacity 0.5s ease;
     }
 
@@ -151,9 +146,9 @@
       position: absolute;
       width: 100%;
       height: 100%;
-      background: #e6d5c3;
+      background: #cbbba8;
       border-radius: 6px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
     }
 
     .envelope-flap {
@@ -164,7 +159,7 @@
       height: 0;
       border-left: 150px solid transparent;
       border-right: 150px solid transparent;
-      border-top: 110px solid #d4bea5;
+      border-top: 110px solid #b8a48e;
       transform-origin: top;
       transition: transform 0.8s ease;
       z-index: 4;
@@ -181,9 +176,9 @@
       left: 0;
       width: 0;
       height: 0;
-      border-left: 150px solid #f0e4d7;
-      border-right: 150px solid #ebdccb;
-      border-bottom: 105px solid #f5ece1;
+      border-left: 150px solid #d9cbb9;
+      border-right: 150px solid #d2c3b0;
+      border-bottom: 105px solid #dfd3c4;
       border-top: 95px solid transparent;
       border-radius: 0 0 6px 6px;
       z-index: 3;
@@ -199,11 +194,11 @@
       max-width: 480px;
       max-height: 82vh;
       overflow-y: auto;
-      background: #fffdf9;
+      background: #f7f3eb;
       color: #2d3748;
       padding: 35px 28px;
       border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
       opacity: 0;
       pointer-events: none;
       z-index: 10;
@@ -219,7 +214,7 @@
     .letter h1 {
       font-family: 'Great Vibes', cursive;
       font-size: 2.3rem;
-      color: #b56576;
+      color: #9e5465;
       margin-bottom: 15px;
       text-align: center;
     }
@@ -239,7 +234,7 @@
       object-fit: contain !important;
       border-radius: 8px;
       margin: 16px auto 6px !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .photo-caption {
@@ -254,10 +249,10 @@
       display: block;
       margin: 25px auto 0;
       padding: 10px 28px;
-      background: #b56576;
-      color: white;
-      border: none;
-      border-radius: 25px;
+      background: #9e5465;
+      color: #ffffff;
+      border: 1px solid #9e5465;
+      border-radius: 4px;
       font-family: 'Times New Roman', Times, Georgia, serif;
       font-size: 1rem;
       cursor: pointer;
@@ -265,16 +260,15 @@
     }
 
     .done-btn:hover {
-      background: #9c4f60;
+      background: #844252;
     }
 
-/* --- SCENE 3: STARRY MOUNTAINS & CAMERA PAN --- */
+    /* --- SCENE 3: STARRY MOUNTAINS & CAMERA PAN --- */
     #scene-mountains {
       background: #04060e;
       overflow: hidden;
     }
 
-    /* Tall world container that pans downward to simulate looking UP */
     .sky-world {
       position: absolute;
       bottom: 0;
@@ -306,7 +300,7 @@
       height: 70px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fffdf5 0%, #f5e6be 65%, #d6c396 100%);
-      box-shadow: 0 0 40px 12px rgba(255, 240, 200, 0.28), 0 0 90px 25px rgba(255, 240, 200, 0.12);
+      box-shadow: 0 0 32px 8px rgba(255, 240, 200, 0.22);
       z-index: 0;
     }
 
@@ -323,14 +317,13 @@
     #stars-canvas { z-index: 0; }
     #fireworks-canvas { z-index: 2; }
 
-    /* Soft atmospheric mist behind the front mountains */
     .horizon-glow {
       position: absolute;
       bottom: 18vh;
       left: 0;
       width: 100%;
       height: 30vh;
-      background: radial-gradient(ellipse at bottom, rgba(110, 145, 195, 0.22) 0%, transparent 70%);
+      background: radial-gradient(ellipse at bottom, rgba(110, 145, 195, 0.18) 0%, transparent 70%);
       z-index: 1;
       pointer-events: none;
     }
@@ -363,7 +356,6 @@
       opacity: 1;
     }
 
-    /* Button anchored near the bottom of the screen */
     .scene-controls {
       position: fixed;
       bottom: 8vh;
@@ -380,43 +372,56 @@
 
     .start-fw-btn {
       padding: 14px 36px;
-      background: rgba(10, 16, 30, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(10, 16, 30, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       color: #ffffff;
       border-radius: 999px;
       font-family: 'Times New Roman', Times, Georgia, serif;
       font-size: 1.15rem;
       letter-spacing: 1.5px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
       white-space: nowrap;
       transition: all 0.3s ease;
     }
 
+    .start-fw-btn {
+      padding: 14px 36px;
+      background: #f7f3eb;
+      border: 1px solid #f7f3eb;
+      color: #06080f;
+      border-radius: 4px;
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    
     .start-fw-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+      background: #e5dec9;
     }
 
     .corner-btn {
       position: fixed;
       top: 20px;
-      left: 20px;
       z-index: 6;
       padding: 8px 18px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
-      border-radius: 999px;
+      background: #f7f3eb;
+      border: 1px solid #f7f3eb;
+      color: #06080f;
+      border-radius: 4px;
       font-family: 'Times New Roman', Times, Georgia, serif;
       font-size: 0.9rem;
       cursor: pointer;
-      backdrop-filter: blur(4px);
       transition: opacity 0.6s ease, background 0.2s ease;
     }
 
+    .corner-btn.left { left: 20px; }
+    .corner-btn.right { right: 20px; }
+    
     .corner-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: #e5dec9;
     }
 
     .corner-btn.hidden {
@@ -439,7 +444,7 @@
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.8rem, 8vw, 5.2rem);
       color: #fff8e7;
-      text-shadow: 0 0 28px rgba(255, 214, 130, 0.7);
+      text-shadow: 0 0 24px rgba(255, 214, 130, 0.55);
       opacity: 0;
       transition: opacity 2s ease;
     }
@@ -458,6 +463,86 @@
     }
 
     .finale-sub.visible { opacity: 1; }
+
+    /* --- SCENE 4: MEMORIES GALLERY --- */
+    #scene-gallery {
+      background: #06080f;
+      justify-content: flex-start;
+      overflow-y: auto;
+      padding: 80px 24px 60px;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .gallery-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #f3d5dc;
+      font-weight: normal;
+    }
+
+    .gallery-header p {
+      color: rgba(255, 255, 255, 0.65);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .memory-card {
+      background: #f7f3eb;
+      color: #2d3748;
+      border-radius: 6px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .memory-card img,
+    .memory-card video {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #1a202c;
+    }
+
+    .memory-meta {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #9e5465;
+      font-weight: bold;
+    }
+
+    .memory-caption {
+      margin-top: 6px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .blackout {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease;
+    }
+
+    .blackout.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body>
@@ -466,7 +551,7 @@
   <section id="scene-password" class="scene active">
     <div class="login-container">
       <div class="login-bar">
-        <input type="password" id="pw-input" class="password-input" placeholder="Enter your password" autocomplete="off">
+        <input type="text" id="pw-input" class="password-input" placeholder="Enter your password" autocomplete="off">
         <button id="pw-btn" class="login-arrow" aria-label="Enter">&#8594;</button>
       </div>
       <div class="password-hint">Hint: Your favorite flowers</div>
@@ -496,7 +581,7 @@
     </div>
   </section>
 
-<!-- SCENE 3: STARRY MOUNTAINS & FIREWORKS -->
+  <!-- SCENE 3: STARRY MOUNTAINS & FIREWORKS -->
   <section id="scene-mountains" class="scene">
     <div class="sky-world" id="sky-world">
       <div class="moon"></div>
@@ -504,13 +589,9 @@
       <div class="horizon-glow"></div>
       <canvas id="fireworks-canvas"></canvas>
 
-      <!-- 3-Layer Atmospheric Mountains -->
       <svg class="mountains-svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
-        <!-- Distant misty ridge -->
         <path fill="#182742" d="M0,210 L110,150 L210,185 L340,95 L470,175 L610,115 L760,185 L910,85 L1050,165 L1190,110 L1320,175 L1440,130 L1440,360 L0,360 Z"></path>
-        <!-- Mid ridge -->
         <path fill="#0d172a" d="M0,245 L140,180 L280,235 L430,145 L580,225 L730,135 L890,220 L1060,155 L1220,235 L1360,185 L1440,215 L1440,360 L0,360 Z"></path>
-        <!-- Front dark ridge -->
         <path fill="#050811" d="M0,285 L170,225 L330,280 L510,210 L690,275 L870,205 L1040,270 L1210,215 L1440,275 L1440,360 L0,360 Z"></path>
       </svg>
 
@@ -518,7 +599,8 @@
       <!-- <img src="us-cutout.png" alt="Us watching the fireworks" class="couple-cutout" id="couple-cutout"> -->
     </div>
 
-    <button class="corner-btn" id="back-to-env-btn">&#8592; Letter</button>
+    <button class="corner-btn left" id="back-to-env-btn">&#8592; Letter</button>
+    <button class="corner-btn right" id="open-gallery-btn">Memories &#8594;</button>
 
     <div class="scene-controls" id="mountain-controls">
       <button class="start-fw-btn" id="start-fw-btn">Start the Fireworks</button>
@@ -527,6 +609,39 @@
     <div class="finale-text">
       <div class="finale-title" id="finale-title">Happy New Years!</div>
       <div class="finale-sub" id="finale-sub">I love you</div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: MEMORIES GALLERY -->
+  <section id="scene-gallery" class="scene">
+    <button class="corner-btn left" id="back-to-mountains-btn">&#8592; Mountains</button>
+
+    <div class="gallery-header">
+      <h1>Our Memories</h1>
+      <p>Places, dates, and moments I never want to forget</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Card 1: Photo -->
+      <article class="memory-card">
+        <img src="tunnel.JPG" alt="Aquarium tunnel">
+        <div class="memory-meta">Downtown Aquarium · Date</div>
+        <div class="memory-caption">Walking through the tunnel together for our first date.</div>
+      </article>
+
+      <!-- Card 2: Photo template (duplicate to add more) -->
+      <article class="memory-card">
+        <img src="memory-2.jpg" alt="Memory 2">
+        <div class="memory-meta">SCC · Date</div>
+        <div class="memory-caption">Where I used to wait hoping you'd walk in.</div>
+      </article>
+
+      <!-- Card 3: Video template -->
+      <article class="memory-card">
+        <video src="memory-video.mp4" controls playsinline preload="metadata"></video>
+        <div class="memory-meta">Location · Date</div>
+        <div class="memory-caption">Short clip of us laughing—replace memory-video.mp4 with your file.</div>
+      </article>
     </div>
   </section>
 
@@ -589,7 +704,16 @@
       showScene('scene-envelope');
     });
 
-// --- SCENE 3: STARS, CAMERA PAN & FIREWORKS ---
+    // --- SCENE 4: GALLERY NAVIGATION ---
+    document.getElementById('open-gallery-btn').addEventListener('click', () => {
+      showScene('scene-gallery');
+    });
+
+    document.getElementById('back-to-mountains-btn').addEventListener('click', () => {
+      showScene('scene-mountains');
+    });
+
+    // --- SCENE 3: STARS, CAMERA PAN & FIREWORKS ---
     const skyWorld = document.getElementById('sky-world');
     const starsCanvas = document.getElementById('stars-canvas');
     const starsCtx = starsCanvas.getContext('2d');
@@ -609,7 +733,6 @@
       canvas.width = w;
       canvas.height = h;
 
-      // Generate ~110 stars concentrated in the upper sky
       stars = Array.from({ length: 110 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h * 0.72,
@@ -688,23 +811,22 @@
     const startFwBtn = document.getElementById('start-fw-btn');
     const mountainControls = document.getElementById('mountain-controls');
     const backToEnvBtn = document.getElementById('back-to-env-btn');
+    const openGalleryBtn = document.getElementById('open-gallery-btn');
     const finaleTitle = document.getElementById('finale-title');
     const finaleSub = document.getElementById('finale-sub');
     const blackout = document.getElementById('blackout');
     const coupleCutout = document.getElementById('couple-cutout');
 
     startFwBtn.addEventListener('click', () => {
-      // 1. Hide buttons & reveal cutout silhouette on the ridge
       mountainControls.classList.add('hidden');
       backToEnvBtn.classList.add('hidden');
+      openGalleryBtn.classList.add('hidden');
       if (coupleCutout) coupleCutout.classList.add('visible');
 
-      // 2. Smoothly tilt the camera UP from the mountains into the starry sky
       setTimeout(() => {
         skyWorld.classList.add('pan-up');
       }, 400);
 
-      // 3. Launch fireworks in the upper sky once the camera starts arriving
       setTimeout(() => {
         animating = true;
         animateFireworks();
@@ -716,7 +838,6 @@
         }, 900);
       }, 2200);
 
-      // 4. Show cursive signature & "I love you"
       setTimeout(() => {
         finaleTitle.classList.add('visible');
       }, 6500);
@@ -725,7 +846,6 @@
         finaleSub.classList.add('visible');
       }, 8500);
 
-      // 5. Fade to black and reset cleanly back down to the mountains
       setTimeout(() => {
         blackout.classList.add('active');
         setTimeout(() => {
@@ -738,6 +858,7 @@
           if (coupleCutout) coupleCutout.classList.remove('visible');
           mountainControls.classList.remove('hidden');
           backToEnvBtn.classList.remove('hidden');
+          openGalleryBtn.classList.remove('hidden');
           blackout.classList.remove('active');
         }, 1600);
       }, 13000);
