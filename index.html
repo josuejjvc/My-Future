@@ -263,7 +263,7 @@
       background: #844252;
     }
 
-    /* --- SCENE 3: STARRY MOUNTAINS & CAMERA PAN --- */
+    /* --- SCENE 3: STARRY MOUNTAINS, CLOUDS & CAMERA PAN --- */
     #scene-mountains {
       background: #04060e;
       overflow: hidden;
@@ -302,6 +302,64 @@
       background: radial-gradient(circle at 35% 35%, #fffdf5 0%, #f5e6be 65%, #d6c396 100%);
       box-shadow: 0 0 32px 8px rgba(255, 240, 200, 0.22);
       z-index: 0;
+    }
+
+    /* Drifting Night Clouds */
+    .clouds-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: radial-gradient(ellipse at center, rgba(160, 185, 220, 0.14) 0%, rgba(120, 145, 185, 0.06) 50%, transparent 75%);
+      border-radius: 50%;
+      filter: blur(8px);
+      animation: drift linear infinite;
+    }
+
+    .cloud-1 {
+      width: 340px;
+      height: 75px;
+      bottom: 48vh;
+      left: -380px;
+      animation-duration: 58s;
+      animation-delay: -10s;
+    }
+
+    .cloud-2 {
+      width: 460px;
+      height: 90px;
+      bottom: 36vh;
+      left: -500px;
+      animation-duration: 75s;
+      animation-delay: -32s;
+    }
+
+    .cloud-3 {
+      width: 280px;
+      height: 60px;
+      bottom: 62vh;
+      left: -320px;
+      animation-duration: 64s;
+      animation-delay: -20s;
+    }
+
+    .cloud-4 {
+      width: 400px;
+      height: 80px;
+      top: 22vh;
+      left: -440px;
+      animation-duration: 85s;
+      animation-delay: -45s;
+    }
+
+    @keyframes drift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 560px)); }
     }
 
     #stars-canvas,
@@ -372,20 +430,6 @@
 
     .start-fw-btn {
       padding: 14px 36px;
-      background: rgba(10, 16, 30, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      color: #ffffff;
-      border-radius: 999px;
-      font-family: 'Times New Roman', Times, Georgia, serif;
-      font-size: 1.15rem;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.3s ease;
-    }
-
-    .start-fw-btn {
-      padding: 14px 36px;
       background: #f7f3eb;
       border: 1px solid #f7f3eb;
       color: #06080f;
@@ -397,7 +441,7 @@
       white-space: nowrap;
       transition: background 0.3s ease, color 0.3s ease;
     }
-    
+
     .start-fw-btn:hover {
       background: #e5dec9;
     }
@@ -419,7 +463,7 @@
 
     .corner-btn.left { left: 20px; }
     .corner-btn.right { right: 20px; }
-    
+
     .corner-btn:hover {
       background: #e5dec9;
     }
@@ -581,11 +625,20 @@
     </div>
   </section>
 
-  <!-- SCENE 3: STARRY MOUNTAINS & FIREWORKS -->
+  <!-- SCENE 3: STARRY MOUNTAINS, CLOUDS & FIREWORKS -->
   <section id="scene-mountains" class="scene">
     <div class="sky-world" id="sky-world">
       <div class="moon"></div>
       <canvas id="stars-canvas"></canvas>
+
+      <!-- Slowly drifting clouds -->
+      <div class="clouds-layer">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+      </div>
+
       <div class="horizon-glow"></div>
       <canvas id="fireworks-canvas"></canvas>
 
@@ -622,69 +675,59 @@
     </div>
 
     <div class="gallery-grid">
-      <!-- Card 1: Photo -->
       <article class="memory-card">
         <img src="tunnel.JPG" alt="Aquarium tunnel">
         <div class="memory-meta">Downtown Aquarium · Date</div>
         <div class="memory-caption">Walking through the tunnel together for our first date. I love how the color blue makes you glow!</div>
       </article>
 
-      <!-- Card 2: -->
       <article class="memory-card">
-        <img src="wedding.JPG" alt="Memory 2">
+        <img src="wedding.JPG" alt="Wedding Date for JoAndre">
         <div class="memory-meta">Wedding Date for JoAndre</div>
         <div class="memory-caption">Our first wedding together! Glad to have been your plus 1. I saw my future and the future is bright hehe</div>
       </article>
 
-      <!-- Card 3: -->
       <article class="memory-card">
-        <img src="shouldercarry.JPG" alt="Memory 2">
+        <img src="shouldercarry.JPG" alt="Your new apartment">
         <div class="memory-meta">Your new apartment</div>
         <div class="memory-caption">We finally got finished getting some of your furniture in your new apartment for after graduation. I hope to see more of it this year.</div>
       </article>
 
-      <!-- Card 4: -->
       <article class="memory-card">
-        <img src="house visit.JPG" alt="Memory 2">
+        <img src="house visit.JPG" alt="Aryana's home">
         <div class="memory-meta">Aryana's home</div>
         <div class="memory-caption">The day I got to know more of you! And a very special day for me as well</div>
       </article>
 
-      <!-- Card 5: -->
       <article class="memory-card">
-        <img src="medi food.JPG" alt="Memory 2">
+        <img src="medi food.JPG" alt="Mediterranean Food">
         <div class="memory-meta">Mediterranean Food</div>
         <div class="memory-caption">We got to try something new on our own. The bread was so huge, I haven't had one in so long. We got to talk more about your past in Saudi. I love learning more about you.</div>
       </article>
 
-      <!-- Card 6: -->
       <article class="memory-card">
-        <img src="facemask.JPG" alt="Memory 2">
+        <img src="facemask.JPG" alt="Parkwest Apartments">
         <div class="memory-meta">Parkwest Apartments</div>
         <div class="memory-caption">This was after that incident, where I thought I'd have to move on without you. I'm so glad that you're here with me.</div>
       </article>
 
-      <!-- Card 7: Video template -->
       <article class="memory-card">
         <video src="photobooth.MP4" controls playsinline preload="metadata"></video>
         <div class="memory-meta">THE edit of us</div>
         <div class="memory-caption">The same day we did our first kiss! The day was unlike any other day I've been to.</div>
       </article>
-    
-      <!-- Card 8: Video template -->
+
       <article class="memory-card">
         <video src="flowers.MP4" controls playsinline preload="metadata"></video>
         <div class="memory-meta">Parkwest apartment when you were squatting haha</div>
         <div class="memory-caption">I love your goofy side and I love making you happy.</div>
       </article>
 
-      <!-- Card 9: Video template -->
       <article class="memory-card">
         <video src="barton.MP4" controls playsinline preload="metadata"></video>
         <div class="memory-meta">Barton Springs when we went swimming on our first unofficial date</div>
         <div class="memory-caption">I was so scared swimming to be honest, but as long as I was with you I was having fun.</div>
       </article>
-      
     </div>
   </section>
 
@@ -756,7 +799,7 @@
       showScene('scene-mountains');
     });
 
-    // --- SCENE 3: STARS, CAMERA PAN & FIREWORKS ---
+    // --- SCENE 3: STARS, CAMERA PAN & ROCKET FIREWORKS ---
     const skyWorld = document.getElementById('sky-world');
     const starsCanvas = document.getElementById('stars-canvas');
     const starsCtx = starsCanvas.getContext('2d');
@@ -764,6 +807,7 @@
     const ctx = canvas.getContext('2d');
 
     let stars = [];
+    let rockets = [];
     let particles = [];
     let fireworkInterval = null;
     let animating = false;
@@ -805,9 +849,24 @@
 
     const colors = ['#ffd166', '#ff8fa3', '#a8dadc', '#ffffff', '#f4a261', '#c77dff'];
 
-    function createFirework(x, y) {
-      const count = 52;
+    function launchRocket(targetX, targetY) {
+      const startX = targetX + (Math.random() - 0.5) * 60;
+      const startY = canvas.height * 0.62;
       const color = colors[Math.floor(Math.random() * colors.length)];
+      const frames = 38 + Math.random() * 14;
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx: (targetX - startX) / frames,
+        vy: (targetY - startY) / frames,
+        targetY,
+        color,
+        trail: []
+      });
+    }
+
+    function createBurst(x, y, color) {
+      const count = 56;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
         const speed = Math.random() * 4.8 + 1.6;
@@ -823,12 +882,50 @@
     }
 
     function animateFireworks() {
-      if (!animating && particles.length === 0) {
+      if (!animating && rockets.length === 0 && particles.length === 0) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         return;
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // Update & draw rising rockets with glowing trails
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 10) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+
+        // Draw trail
+        for (let t = 0; t < r.trail.length; t++) {
+          const pt = r.trail[t];
+          const progress = t / r.trail.length;
+          ctx.save();
+          ctx.globalAlpha = progress * 0.7;
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.5 + progress * 1.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw rocket head
+        ctx.save();
+        ctx.fillStyle = '#fff8e7';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Burst when reaching target height
+        if (r.y <= r.targetY) {
+          createBurst(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & draw burst particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -848,6 +945,7 @@
         ctx.fill();
         ctx.restore();
       }
+
       requestAnimationFrame(animateFireworks);
     }
 
@@ -873,13 +971,13 @@
       setTimeout(() => {
         animating = true;
         animateFireworks();
-        createFirework(canvas.width * 0.5, canvas.height * 0.2);
+        launchRocket(canvas.width * 0.5, canvas.height * 0.18);
         fireworkInterval = setInterval(() => {
           const x = Math.random() * canvas.width * 0.72 + canvas.width * 0.14;
-          const y = Math.random() * canvas.height * 0.28 + canvas.height * 0.08;
-          createFirework(x, y);
-        }, 900);
-      }, 2200);
+          const y = Math.random() * canvas.height * 0.24 + canvas.height * 0.08;
+          launchRocket(x, y);
+        }, 950);
+      }, 1900);
 
       setTimeout(() => {
         finaleTitle.classList.add('visible');
@@ -894,6 +992,7 @@
         setTimeout(() => {
           clearInterval(fireworkInterval);
           animating = false;
+          rockets = [];
           particles = [];
           finaleTitle.classList.remove('visible');
           finaleSub.classList.remove('visible');
@@ -904,7 +1003,7 @@
           openGalleryBtn.classList.remove('hidden');
           blackout.classList.remove('active');
         }, 1600);
-      }, 13000);
+      }, 13500);
     });
   </script>
 
